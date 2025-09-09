@@ -1,5 +1,3 @@
-/*AUTOR: Eduardo Huacac Rozas*/
-
 import 'package:flutter/material.dart';
 import 'package:guia3/pages/pagina02.dart';
 
@@ -15,18 +13,16 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueAccent),
         useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Página 01:           Navegando :D'),
+      home: const MyHomePage(),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
+  const MyHomePage({super.key});
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -36,14 +32,27 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      backgroundColor: Colors.blue,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text('Home'),
+            Text(
+              'Bienvenido a la tienda, este es nuestro catálogo',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            SizedBox(height: 30),
             ElevatedButton(
-              child: Text("Ir a la página 02"),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+              child: Text(
+                "Ir al catálogo",
+                style: TextStyle(fontSize: 20, color: Colors.white),
+              ),
               onPressed: () => (Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => Pagina02()),
